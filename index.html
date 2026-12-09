@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Anime Vault V2</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="hero">
+
+    <div class="hero-content">
+      <h1>🌸 Anime Vault</h1>
+      <p>Track • Rate • Organize • Rank</p>
+    </div>
+
+    <button id="themeBtn" class="theme-btn">
+      🌙 Theme
+    </button>
+
+  </header>
+
+  <!-- DASHBOARD -->
+
+  <section class="stats">
+
+    <div class="stat-card">
+      <span class="stat-label">Total Anime</span>
+      <span class="stat-number" id="totalAnime">0</span>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Average Rating</span>
+      <span class="stat-number" id="avgRating">0</span>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Favorites</span>
+      <span class="stat-number" id="favoriteCount">0</span>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Rewatches</span>
+      <span class="stat-number" id="rewatchCount">0</span>
+    </div>
+
+  </section>
+
+  <!-- ADD ANIME -->
+
+  <section class="panel">
+
+    <h2>Add Anime</h2>
+
+    <div class="form-grid">
+
+      <input
+        id="title"
+        placeholder="Anime Title">
+
+      <input
+        id="image"
+        placeholder="Cover Image URL">
+
+      <input
+        id="rating"
+        type="number"
+        min="1"
+        max="10"
+        placeholder="Rating (1-10)">
+
+      <input
+        id="genres"
+        placeholder="Genres (Action, Fantasy, etc.)">
+
+      <input
+        id="episodesWatched"
+        type="number"
+        placeholder="Episodes Watched">
+
+      <input
+        id="totalEpisodes"
+        type="number"
+        placeholder="Total Episodes">
+
+      <input
+        id="rewatches"
+        type="number"
+        value="0"
+        placeholder="Rewatches">
+
+      <select id="tier">
+        <option value="S">S Tier</option>
+        <option value="A">A Tier</option>
+        <option value="B">B Tier</option>
+        <option value="C">C Tier</option>
+        <option value="D">D Tier</option>
+      </select>
+
+    </div>
+
+    <textarea
+      id="notes"
+      rows="4"
+      placeholder="Anime notes, review, thoughts...">
+    </textarea>
+
+    <button id="addBtn">
+      ➕ Add Anime
+    </button>
+
+  </section>
+
+  <!-- SEARCH + FILTERS -->
+
+  <section class="panel">
+
+    <div class="toolbar">
+
+      <input
+        id="search"
+        placeholder="🔍 Search anime">
+
+      <select id="filterStatus">
+        <option value="all">All Statuses</option>
+        <option value="plan">Planning</option>
+        <option value="watched">Watched</option>
+        <option value="unfinished">Unfinished</option>
+      </select>
+
+    </div>
+
+    <div class="quick-filters">
+
+      <button class="filter-pill active" data-filter="all">
+        All
+      </button>
+
+      <button class="filter-pill" data-filter="favorites">
+        ❤️ Favorites
+      </button>
+
+      <button class="filter-pill" data-filter="plan">
+        📺 Planning
+      </button>
+
+      <button class="filter-pill" data-filter="watched">
+        ✅ Watched
+      </button>
+
+      <button class="filter-pill" data-filter="unfinished">
+        ⏸️ Unfinished
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- BACKUPS -->
+
+  <section class="panel">
+
+    <h2>Vault Backups</h2>
+
+    <div class="backup-buttons">
+
+      <button id="exportBtn">
+        💾 Export Backup
+      </button>
+
+      <label class="import-label">
+
+        📂 Import Backup
+
+        <input
+          type="file"
+          id="importFile"
+          accept=".json">
+
+      </label>
+
+    </div>
+
+  </section>
+
+  <!-- FAVORITES -->
+
+  <section>
+
+    <div class="section-title">
+      ❤️ Favorites
+    </div>
+
+    <div
+      id="favorites"
+      class="anime-grid">
+    </div>
+
+  </section>
+
+  <!-- TIER LISTS -->
+
+  <section>
+
+    <div class="section-title">
+      🏆 Tier List
+    </div>
+
+    <div class="tier-container">
+
+      <div class="tier-column">
+        <h3>S Tier</h3>
+        <div id="S" class="tier-list"></div>
+      </div>
+
+      <div class="tier-column">
+        <h3>A Tier</h3>
+        <div id="A" class="tier-list"></div>
+      </div>
+
+      <div class="tier-column">
+        <h3>B Tier</h3>
+        <div id="B" class="tier-list"></div>
+      </div>
+
+      <div class="tier-column">
+        <h3>C Tier</h3>
+        <div id="C" class="tier-list"></div>
+      </div>
+
+      <div class="tier-column">
+        <h3>D Tier</h3>
+        <div id="D" class="tier-list"></div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STATUS BOARDS -->
+
+  <section>
+
+    <div class="section-title">
+      Anime Status
+    </div>
+
+    <div class="status-grid">
+
+      <div class="status-column">
+
+        <h3>📺 Planning</h3>
+
+        <div
+          id="plan"
+          class="list drop-zone">
+        </div>
+
+      </div>
+
+      <div class="status-column">
+
+        <h3>✅ Watched</h3>
+
+        <div
+          id="watched"
+          class="list drop-zone">
+        </div>
+
+      </div>
+
+      <div class="status-column">
+
+        <h3>⏸️ Unfinished</h3>
+
+        <div
+          id="unfinished"
+          class="list drop-zone">
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
